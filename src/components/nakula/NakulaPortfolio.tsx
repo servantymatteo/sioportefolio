@@ -56,7 +56,7 @@ function LenisBridge({ onLenis }: { onLenis: (l: Lenis | null) => void }) {
 /* Apparition à l'entrée dans l'écran. */
 function useReveal(root: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const els = root.current?.querySelectorAll<HTMLElement>(".nk-reveal, .nk-lines, [data-count]");
+    const els = root.current?.querySelectorAll<HTMLElement>(".nk-reveal, .nk-lines");
     if (!els) return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -64,7 +64,6 @@ function useReveal(root: React.RefObject<HTMLElement | null>) {
           if (!e.isIntersecting) return;
           const el = e.target as HTMLElement;
           el.classList.add("is-in");
-          if (el.dataset.count) countUp(el);
           io.unobserve(el);
         });
       },
@@ -73,20 +72,6 @@ function useReveal(root: React.RefObject<HTMLElement | null>) {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [root]);
-}
-
-function countUp(el: HTMLElement) {
-  const target = Number(el.dataset.count);
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) return;
-  const t0 = performance.now();
-  const dur = 1400;
-  const tick = (t: number) => {
-    const p = Math.min(1, (t - t0) / dur);
-    el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
 }
 
 function Clock() {
@@ -330,13 +315,6 @@ export function NakulaPortfolio() {
   const aboutText =
     "Étudiant de 19 ans en BTS SIO option SISR chez M2S Formation à Vitrolles, je suis en alternance au service informatique de la Mairie de Septèmes-les-Vallons : support à tous les niveaux, réseaux, matériel et virtualisation.";
 
-  const stats = [
-    { n: PROJECTS_DATA.length, suf: "", label: "Projets et procédures documentés" },
-    { n: TCS_REALISATIONS.length, suf: "", label: "Réalisations au tableau de synthèse (E4)" },
-    { n: B_CODES.length, suf: "/6", label: "Blocs de compétences B1 couverts" },
-    { n: VEILLES_DATA.articles.length, suf: "+", label: "Articles de veille analysés" },
-  ];
-
   const faq = [
     { q: "Qu'est-ce que le BTS SIO ?", a: <p>{BTS_SIO_DATA.intro}</p> },
     ...BTS_SIO_DATA.options.map((o) => ({
@@ -489,59 +467,22 @@ export function NakulaPortfolio() {
           </div>
         </section>
 
-        {/* ---------- Chiffres ---------- */}
-        <section id="chiffres" className="nk-section nk-wrap">
-          <div className="nk-numbers-top">
-            <div>
-              <span className="nk-label">(EN CHIFFRES)</span>
-              <h2 className="nk-mega nk-lines" style={{ marginTop: 16 }}><span>Les chiffres</span><span>parlent</span></h2>
-            </div>
-            <p className="nk-mid nk-mute nk-reveal">
-              Deux ans de BTS en alternance, une mairie, des écoles et un labo Proxmox : voici ce qui est documenté sur ce portfolio.
-            </p>
+        {/* ---------- Entreprise : missions ---------- */}
+        <section id="entreprise" className="nk-section nk-wrap">
+          <div className="nk-work-head">
+            <h2 className="nk-mega nk-lines"><span>Ce que je fais</span></h2>
+            <span className="nk-label">(MISSIONS)</span>
           </div>
-          <div className="nk-stats">
-            {stats.map((s) => (
-              <div className="nk-stat nk-reveal" key={s.label}>
-                <strong><span data-count={s.n}>{s.n}</span><em>{s.suf}</em></strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="nk-quote">
-            <div className="nk-reveal">
-              <span className="nk-quote-mark" aria-hidden>“</span>
-              <p className="nk-big">
-                J&apos;assure l&apos;assistance aux utilisateurs sur tous les niveaux de support,{" "}
-                <span className="nk-mute">la gestion du parc matériel, la mise en réseau et l&apos;administration des serveurs virtualisés et de l&apos;Active Directory.</span>
-              </p>
-              <div className="nk-quote-by">
-                <span className="nk-avatar" aria-hidden>MS</span>
-                <div>
-                  <div className="nk-mid" style={{ color: "var(--nk-white)" }}>{PORTFOLIO_OWNER.fullName}</div>
-                  <div className="nk-mute" style={{ fontSize: 15 }}>{PORTFOLIO_OWNER.role}</div>
-                </div>
-              </div>
-            </div>
+          <div className="nk-quote" style={{ marginTop: 0, alignItems: "start" }}>
+            <p className="nk-mid nk-mute nk-reveal" style={{ margin: 0, maxWidth: "30em", lineHeight: 1.3 }}>{ENTREPRISE_DATA.context}</p>
             <div className="nk-quote-card nk-reveal">
               <dl>
                 <div><dt>Entreprise</dt><dd>{ENTREPRISE_DATA.companyName}</dd></div>
-                <div><dt>Secteur</dt><dd>{ENTREPRISE_DATA.sector}</dd></div>
                 <div><dt>Périmètre</dt><dd>{ENTREPRISE_DATA.size}</dd></div>
                 <div><dt>Lieu et période</dt><dd>{ENTREPRISE_DATA.location}</dd></div>
               </dl>
             </div>
           </div>
-        </section>
-
-        {/* ---------- Entreprise : missions ---------- */}
-        <section id="entreprise" className="nk-section nk-wrap" style={{ paddingTop: 0 }}>
-          <div className="nk-work-head">
-            <h2 className="nk-mega nk-lines"><span>Ce que je fais</span></h2>
-            <span className="nk-label">(MISSIONS)</span>
-          </div>
-          <p className="nk-mid nk-mute nk-reveal" style={{ maxWidth: "36em", margin: 0 }}>{ENTREPRISE_DATA.context}</p>
           <div className="nk-rows">
             {ENTREPRISE_DATA.missions.map((m, i) => (
               <Row key={m.title} idx={i + 1} title={m.title} code={m.code} open={openMission === i} onToggle={() => setOpenMission(openMission === i ? null : i)}>

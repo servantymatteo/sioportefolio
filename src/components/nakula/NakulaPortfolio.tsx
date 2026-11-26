@@ -74,23 +74,6 @@ function useReveal(root: React.RefObject<HTMLElement | null>) {
   }, [root]);
 }
 
-function Clock() {
-  const [now, setNow] = useState<string | null>(null);
-  useEffect(() => {
-    const fmt = () =>
-      new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).format(new Date());
-    setNow(fmt());
-    const id = setInterval(() => setNow(fmt()), 20000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="nk-status" aria-label="Heure à Marseille">
-      <span>{now ?? "--:--"}</span>
-      <small>(Marseille)</small>
-    </div>
-  );
-}
-
 function Row({
   idx, title, code, children, open, onToggle,
 }: {
@@ -347,11 +330,6 @@ export function NakulaPortfolio() {
       <header ref={headRef} className={`nk-head${menuOpen ? " is-menu" : ""}`}>
         <a href="#accueil" className="nk-logo" onClick={(e) => { e.preventDefault(); go("accueil"); }}>{ownerLast}</a>
         <div className="nk-head-right">
-          <div className="nk-status">
-            <span><i className="nk-dot" aria-hidden />Alternant BTS SIO SISR</span>
-            <small>Promo 2024 — 2026</small>
-          </div>
-          <Clock />
           <a href="#contact" className="nk-pill" onClick={(e) => { e.preventDefault(); go("contact"); }}>Me contacter</a>
           <button className="nk-burger" aria-label="Menu" aria-expanded={menuOpen} aria-controls="nk-menu" onClick={() => setMenuOpen((v) => !v)}>
             <span /><span />

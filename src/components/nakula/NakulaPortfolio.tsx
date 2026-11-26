@@ -166,6 +166,8 @@ export function NakulaPortfolio() {
   const aboutRef = useRef<HTMLElement>(null);
   const hsRef = useRef<HTMLElement>(null);
   const hsTrackRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLElement>(null);
+  const activeRef = useRef(0);
 
   const [js, setJs] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -189,6 +191,48 @@ export function NakulaPortfolio() {
     else target.scrollIntoView({ behavior: "smooth" });
   }, []);
 
+  const pinTop = () => (pinRef.current ? pinRef.current.getBoundingClientRect().top + window.scrollY : 0);
+  const goWork = useCallback((i: number) => {
+    const y = pinTop() + i * window.innerHeight;
+    if (lenisRef.current) lenisRef.current.scrollTo(y, { duration: 1.2 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  }, []);
+
+  // Arrêts : un point d'aimantation Lenis par projet (bureau uniquement).
+  useEffect(() => {
+    let snap: { add: (v: number) => () => void; destroy: () => void } | null = null;
+    let removers: (() => void)[] = [];
+    let cancelled = false;
+    const mq = window.matchMedia("(max-width: 760px), (prefers-reduced-motion: reduce)");
+    const place = () => {
+      removers.forEach((r) => r());
+      removers = [];
+      if (!snap || mq.matches) return;
+      const top = pinTop();
+      PROJECTS_DATA.forEach((_, i) => removers.push(snap!.add(top + i * window.innerHeight)));
+    };
+    const wait = setInterval(async () => {
+      const l = lenisRef.current;
+      if (!l) return;
+      clearInterval(wait);
+      const { default: Snap } = await import("lenis/snap");
+      if (cancelled) return;
+      snap = new Snap(l, { type: "proximity", distanceThreshold: "35%", duration: 0.9, debounce: 180 });
+      place();
+    }, 100);
+    const onResize = () => place();
+    window.addEventListener("resize", onResize);
+    mq.addEventListener("change", onResize);
+    document.fonts?.ready.then(onResize);
+    return () => {
+      cancelled = true;
+      clearInterval(wait);
+      window.removeEventListener("resize", onResize);
+      mq.removeEventListener("change", onResize);
+      snap?.destroy();
+    };
+  }, []);
+
   // Bloque le défilement de fond quand le menu ou la modale sont ouverts.
   useEffect(() => {
     const l = lenisRef.current;
@@ -203,17 +247,6 @@ export function NakulaPortfolio() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  // Projet actif (numéro géant) selon la carte au centre de l'écran.
-  useEffect(() => {
-    const cards = rootRef.current?.querySelectorAll<HTMLElement>("[data-work]");
-    if (!cards) return;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActiveWork(Number((e.target as HTMLElement).dataset.work))),
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    cards.forEach((c) => io.observe(c));
-    return () => io.disconnect();
-  }, []);
 
   // Effets liés au défilement (Lenis pilote le scroll natif : on lit window.scrollY).
   useEffect(() => {
@@ -235,6 +268,12 @@ export function NakulaPortfolio() {
       const y = window.scrollY;
       const vh = window.innerHeight;
       headRef.current?.classList.toggle("is-scrolled", y > vh * 0.35);
+
+      if (pinRef.current && window.innerWidth > 760) {
+        const scrolled = -pinRef.current.getBoundingClientRect().top;
+        const idx = Math.min(PROJECTS_DATA.length - 1, Math.max(0, Math.round(scrolled / vh)));
+        if (idx !== activeRef.current) { activeRef.current = idx; setActiveWork(idx); }
+      }
       if (reduce.matches) return;
 
       const p = Math.min(1, y / (vh * 0.8));
@@ -390,14 +429,11 @@ export function NakulaPortfolio() {
           </div>
         </section>
 
-        {/* ---------- Projets ---------- */}
-        <section id="projets" className="nk-section nk-wrap" style={{ paddingTop: 0 }}>
-          <div className="nk-work-head">
-            <h2 className="nk-mega nk-lines"><span>Mes projets</span></h2>
-            <span className="nk-label">({pad(PROJECTS_DATA.length)})</span>
-          </div>
-          <div className="nk-work">
-            <aside className="nk-work-aside">
+        {/* ---------- Projets : 1 projet = 1 écran, arrêt sur chacun ---------- */}
+        <section id="projets" ref={pinRef} className="nk-pin" style={{ ["--nk-n" as string]: PROJECTS_DATA.length }}>
+          <div className="nk-pin-stage nk-wrap">
+            <aside className="nk-pin-aside">
+              <span className="nk-label">(MES PROJETS)</span>
               <div className="nk-work-num" aria-hidden>
                 <span className="nk-work-num-roll">
                   <span style={{ transform: `translateY(${-activeWork * 0.9}em)` }}>
@@ -406,19 +442,24 @@ export function NakulaPortfolio() {
                 </span>
                 <span className="dot">.</span>
               </div>
+              <div className="nk-pin-count">
+                <span><b>{pad(activeWork + 1)}</b> / {pad(PROJECTS_DATA.length)}</span>
+                <span className="nk-pin-bar"><i style={{ transform: `scaleX(${(activeWork + 1) / PROJECTS_DATA.length})` }} /></span>
+              </div>
               <ul className="nk-work-list">
                 {PROJECTS_DATA.map((p, i) => (
                   <li key={p.id} className={i === activeWork ? "is-active" : ""}>
-                    <button onClick={() => setProject(p)}>{p.tags[0] ?? p.title}</button>
+                    <button onClick={() => goWork(i)}>{p.tags[0] ?? p.title}</button>
                   </li>
                 ))}
               </ul>
             </aside>
-            <div className="nk-work-cards">
+            <div className="nk-pin-slides">
               {PROJECTS_DATA.map((p, i) => {
                 const topo = p.architecture?.topologySummary ?? p.steps.find((s) => s.commandOrConfig)?.commandOrConfig ?? p.summary;
+                const state = i === activeWork ? "is-active" : i < activeWork ? "is-past" : "";
                 return (
-                  <article key={p.id} className="nk-card nk-reveal" data-work={i}>
+                  <article key={p.id} className={`nk-slide ${state}`}>
                     <button className="nk-card-visual" onClick={() => setProject(p)} aria-label={`Ouvrir le détail : ${p.title}`}>
                       <span className="nk-card-kind">{p.type === "infrastructure" ? "Infrastructure" : "Procédure"} — {pad(i + 1)}</span>
                       <span className="nk-card-visual-inner">
@@ -429,8 +470,11 @@ export function NakulaPortfolio() {
                       </span>
                       <span className="nk-card-open" aria-hidden>↗</span>
                     </button>
-                    <h3 className="nk-big">{p.title}</h3>
-                    <p className="nk-mid nk-mute">{p.subtitle}</p>
+                    <div className="nk-slide-text">
+                      <h3 className="nk-slide-title">{p.title}</h3>
+                      <p className="nk-mid nk-mute" style={{ margin: 0 }}>{p.subtitle}</p>
+                      <button className="nk-pill" onClick={() => setProject(p)}>Voir le détail <span className="nk-arrow">↗</span></button>
+                    </div>
                   </article>
                 );
               })}

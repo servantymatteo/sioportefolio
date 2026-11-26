@@ -409,3 +409,38 @@ html, body { overflow-x: clip; background: var(--nk-bg); }
   .nk-hscroll-sticky { position: static; height: auto; overflow: visible; display: block; padding-block: 96px; }
   .nk-hscroll-track { flex-wrap: wrap; transform: none !important; row-gap: 32px; }
 }
+
+/* ---------- Projets épinglés : 1 projet = 1 écran ---------- */
+.nk-pin { position: relative; height: calc((var(--nk-n) + 0.6) * 100svh); }
+.nk-pin-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: 72px; padding-bottom: 24px; }
+.nk-pin-aside { display: grid; gap: 18px; align-content: center; }
+.nk-pin-count { display: grid; gap: 10px; font-size: 14px; color: var(--nk-muted); }
+.nk-pin-count b { color: var(--nk-white); font-weight: 600; }
+.nk-pin-bar { display: block; height: 2px; background: var(--nk-line); width: min(220px, 100%); overflow: hidden; }
+.nk-pin-bar i { display: block; height: 100%; background: var(--nk-accent); transform-origin: 0 50%; transition: transform .6s var(--nk-ease); }
+.nk-pin-aside .nk-work-list { margin-top: 6px; }
+.nk-pin-slides { position: relative; height: min(78svh, 760px); }
+.nk-slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; opacity: 0; transform: translateY(60px); pointer-events: none; visibility: hidden; transition: opacity .7s var(--nk-ease), transform .9s var(--nk-ease), visibility 0s .7s; }
+.nk-slide.is-past { transform: translateY(-60px); }
+.nk-slide.is-active { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .7s var(--nk-ease), transform .9s var(--nk-ease), visibility 0s; }
+.nk-slide .nk-card-visual { aspect-ratio: auto; height: 100%; min-height: 0; }
+.nk-slide-text { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.nk-slide-title { margin: 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.05; font-weight: 600; letter-spacing: -0.05em; color: var(--nk-white); overflow-wrap: break-word; min-width: 0; }
+.nk-slide:hover .nk-card-open { transform: scale(1); }
+
+@media (max-width: 760px) {
+  .nk-pin { height: auto; padding-block: 96px; }
+  .nk-pin-stage { position: static; height: auto; grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .nk-pin-count, .nk-pin-aside .nk-work-num { display: none; }
+  .nk-pin-slides { height: auto; display: grid; gap: 64px; }
+  .nk-slide { position: static; opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  .nk-slide .nk-card-visual { aspect-ratio: 4 / 5; height: auto; }
+  .nk-slide-text { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nk-pin { height: auto; padding-block: 96px; }
+  .nk-pin-stage { position: static; height: auto; }
+  .nk-pin-slides { height: auto; display: grid; gap: 64px; }
+  .nk-slide { position: static; opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  .nk-slide .nk-card-visual { aspect-ratio: 16 / 10; height: auto; }
+}

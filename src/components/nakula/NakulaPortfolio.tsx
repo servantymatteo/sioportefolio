@@ -74,23 +74,15 @@ function useReveal(root: React.RefObject<HTMLElement | null>) {
   }, [root]);
 }
 
-function Row({
-  idx, title, code, children, open, onToggle,
-}: {
-  idx: number; title: string; code?: string; children: React.ReactNode; open: boolean; onToggle: () => void;
-}) {
+function Row({ idx, title, code, children }: { idx: number; title: string; code?: string; children: React.ReactNode }) {
   return (
-    <div className={`nk-row${open ? " is-open" : ""}`}>
-      <button className="nk-row-btn" aria-expanded={open} onClick={onToggle}>
+    <div className="nk-row is-open">
+      <div className="nk-row-btn">
         <span className="nk-row-idx">{pad(idx)}.</span>
-        <span className="nk-row-title">{title}</span>
+        <h3 className="nk-row-title" style={{ margin: 0 }}>{title}</h3>
         {code && <span className="nk-row-code">{code}</span>}
-      </button>
-      <div className="nk-row-body">
-        <div>
-          <div className="nk-row-inner">{children}</div>
-        </div>
       </div>
+      <div className="nk-row-inner">{children}</div>
     </div>
   );
 }
@@ -179,8 +171,6 @@ export function NakulaPortfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeWork, setActiveWork] = useState(0);
   const [project, setProject] = useState<ProjectItem | null>(null);
-  const [openMission, setOpenMission] = useState<number | null>(0);
-  const [openProc, setOpenProc] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const onLenis = useCallback((l: Lenis | null) => { lenisRef.current = l; }, []);
@@ -466,7 +456,7 @@ export function NakulaPortfolio() {
           </div>
           <div className="nk-rows">
             {ENTREPRISE_DATA.missions.map((m, i) => (
-              <Row key={m.title} idx={i + 1} title={m.title} code={m.code} open={openMission === i} onToggle={() => setOpenMission(openMission === i ? null : i)}>
+              <Row key={m.title} idx={i + 1} title={m.title} code={m.code}>
                 <p>{m.description}</p>
                 <ul>{m.tools.map((t) => <li key={t}>{t}</li>)}</ul>
               </Row>
@@ -607,7 +597,7 @@ export function NakulaPortfolio() {
           </div>
           <div className="nk-rows" style={{ marginTop: 0 }}>
             {STATIC_FALLBACK_DRIVE_FILES.map((f, i) => (
-              <Row key={f.id} idx={i + 1} title={f.cleanTitle} code={f.category} open={openProc === i} onToggle={() => setOpenProc(openProc === i ? null : i)}>
+              <Row key={f.id} idx={i + 1} title={f.cleanTitle} code={f.category}>
                 <p>{f.isFolder ? "Dossier Google Drive (captures et vidéos de procédure)." : "Document PDF rédigé pour l'atelier professionnel SISR."}</p>
                 <div className="nk-row-actions">
                   <a className="nk-pill" href={f.viewUrl} target="_blank" rel="noopener">Ouvrir <span className="nk-arrow">↗</span></a>

@@ -240,12 +240,12 @@ html, body { overflow-x: clip; background: var(--nk-bg); }
 /* ---------- Lignes numérotées (services, procédures) ---------- */
 .nk-rows { border-top: 1px solid var(--nk-line); margin-top: clamp(48px, 6vw, 90px); }
 .nk-row { border-bottom: 1px solid var(--nk-line); }
-.nk-row-btn { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 24px; align-items: center; width: 100%; padding: 30px 0 !important; text-align: left; }
+.nk-row-btn { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 24px; align-items: center; width: 100%; padding: 30px 0 18px !important; text-align: left; }
 .nk-row-idx { font-size: clamp(20px, 2.2vw, 32px); font-weight: 600; letter-spacing: -0.05em; color: var(--nk-dim); transition: color .3s var(--nk-ease); }
 .nk-row-title { font-size: clamp(24px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; color: var(--nk-muted); transition: color .3s var(--nk-ease), transform .5s var(--nk-ease); }
 .nk-row-code { font-size: 13px; color: var(--nk-muted); text-transform: uppercase; }
-.nk-row:hover .nk-row-title, .nk-row.is-open .nk-row-title { color: var(--nk-white); transform: translateX(10px); }
-.nk-row:hover .nk-row-idx, .nk-row.is-open .nk-row-idx { color: var(--nk-accent); }
+.nk-row .nk-row-title { color: var(--nk-white); }
+.nk-row .nk-row-idx { color: var(--nk-accent); }
 .nk-row-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--nk-ease); }
 .nk-row.is-open .nk-row-body { grid-template-rows: 1fr; }
 .nk-row-body > div { overflow: hidden; }

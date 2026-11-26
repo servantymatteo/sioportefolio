@@ -198,18 +198,36 @@ export function NakulaPortfolio() {
     else window.scrollTo({ top: y, behavior: "smooth" });
   }, []);
 
-  // Arrêts : un point d'aimantation Lenis par projet (bureau uniquement).
+  // Arrêts : aimantation Lenis au début de chaque section, de chaque sous-titre,
+  // sur chaque projet et chaque étape du parcours (bureau uniquement).
   useEffect(() => {
     let snap: { add: (v: number) => () => void; destroy: () => void } | null = null;
     let removers: (() => void)[] = [];
     let cancelled = false;
     const mq = window.matchMedia("(max-width: 760px), (prefers-reduced-motion: reduce)");
+    const absTop = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
     const place = () => {
       removers.forEach((r) => r());
       removers = [];
-      if (!snap || mq.matches) return;
+      if (!snap || mq.matches || !rootRef.current) return;
+      const vh = window.innerHeight;
+      const pts: number[] = [0];
+      rootRef.current.querySelectorAll(".nk-mega, [data-stop]").forEach((el) => {
+        if (el.closest(".nk-pin, .nk-hscroll, .nk-menu, #accueil")) return;
+        pts.push(absTop(el) - 110);
+      });
       const top = pinTop();
-      PROJECTS_DATA.forEach((_, i) => removers.push(snap!.add(top + i * window.innerHeight)));
+      PROJECTS_DATA.forEach((_, i) => pts.push(top + i * vh));
+      const sec = hsRef.current, track = hsTrackRef.current;
+      if (sec && track) {
+        const dist = Math.max(0, track.scrollWidth - window.innerWidth);
+        const st = absTop(sec);
+        const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        Array.from(track.children).forEach((c) => pts.push(st + Math.min(dist, (c as HTMLElement).offsetLeft - padL)));
+      }
+      const uniq = Array.from(new Set(pts.map((v) => Math.max(0, Math.round(v))))).sort((x, y) => x - y)
+        .filter((v, i, arr) => i === 0 || v - arr[i - 1] > 40);
+      uniq.forEach((v) => removers.push(snap!.add(v)));
     };
     const wait = setInterval(async () => {
       const l = lenisRef.current;
@@ -217,7 +235,7 @@ export function NakulaPortfolio() {
       clearInterval(wait);
       const { default: Snap } = await import("lenis/snap");
       if (cancelled) return;
-      snap = new Snap(l, { type: "proximity", distanceThreshold: "35%", duration: 0.9, debounce: 180 });
+      snap = new Snap(l, { type: "proximity", distanceThreshold: "30%", duration: 0.9, debounce: 200 });
       place();
     }, 100);
     const onResize = () => place();
@@ -413,7 +431,7 @@ export function NakulaPortfolio() {
 
         {/* ---------- À propos ---------- */}
         <section id="a-propos" ref={aboutRef} className="nk-section nk-wrap">
-          <div className="nk-about">
+          <div className="nk-about" data-stop>
             <span className="nk-label">(À PROPOS)</span>
             <div>
               <p className="nk-words">
@@ -437,7 +455,7 @@ export function NakulaPortfolio() {
               <div className="nk-work-num" aria-hidden>
                 <span className="nk-work-num-roll">
                   <span style={{ transform: `translateY(${-activeWork * 0.9}em)` }}>
-                    {PROJECTS_DATA.map((_, i) => <span key={i}>{pad(i + 1)}</span>)}
+                    {PROJECTS_DATA.map((_, i) => <span key={i} className={i === activeWork ? "on" : undefined}>{pad(i + 1)}</span>)}
                   </span>
                 </span>
                 <span className="dot">.</span>
@@ -454,7 +472,9 @@ export function NakulaPortfolio() {
                 ))}
               </ul>
             </aside>
+            <div className="nk-pin-ghost" key={`g${activeWork}`} aria-hidden>{pad(activeWork + 1)}</div>
             <div className="nk-pin-slides">
+              <div className="nk-pin-wipe" key={`w${activeWork}`} aria-hidden />
               {PROJECTS_DATA.map((p, i) => {
                 const topo = p.architecture?.topologySummary ?? p.steps.find((s) => s.commandOrConfig)?.commandOrConfig ?? p.summary;
                 const state = i === activeWork ? "is-active" : i < activeWork ? "is-past" : "";

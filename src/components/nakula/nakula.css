@@ -444,3 +444,40 @@ html, body { overflow-x: clip; background: var(--nk-bg); }
   .nk-slide { position: static; opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
   .nk-slide .nk-card-visual { aspect-ratio: 16 / 10; height: auto; }
 }
+
+/* ---------- Changement de projet bien visible ---------- */
+.nk-pin-stage { overflow: clip; }
+.nk-pin-aside, .nk-pin-slides { position: relative; z-index: 1; }
+.nk-pin-ghost {
+  position: absolute; right: -2vw; bottom: -6vw; z-index: 0; pointer-events: none;
+  font-family: var(--nk-display); font-size: 42vw; line-height: .8; color: rgb(255 255 255 / .035);
+  animation: nk-ghost 1.1s var(--nk-ease) both;
+}
+@keyframes nk-ghost { from { transform: translateY(18%); opacity: 0; } }
+.nk-pin-wipe {
+  position: absolute; inset: 0; z-index: 3; background: var(--nk-accent); border-radius: 6px; pointer-events: none;
+  clip-path: inset(0 0 100% 0); animation: nk-wipe .95s cubic-bezier(.76, 0, .24, 1) both;
+}
+@keyframes nk-wipe {
+  0% { clip-path: inset(100% 0 0 0); }
+  45% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+.nk-slide.is-active .nk-card-visual { animation: nk-card-in 1.1s .3s var(--nk-ease) both; }
+@keyframes nk-card-in { from { clip-path: inset(100% 0 0 0 round 6px); transform: scale(1.06); } to { clip-path: inset(0 0 0 0 round 6px); transform: none; } }
+.nk-slide.is-active .nk-slide-text > * { animation: nk-text-in .9s var(--nk-ease) both; }
+.nk-slide.is-active .nk-slide-text > :nth-child(1) { animation-delay: .45s; }
+.nk-slide.is-active .nk-slide-text > :nth-child(2) { animation-delay: .55s; }
+.nk-slide.is-active .nk-slide-text > :nth-child(3) { animation-delay: .65s; }
+@keyframes nk-text-in { from { opacity: 0; transform: translateY(36px); } }
+.nk-pin-aside .nk-work-num-roll .on { color: var(--nk-white); animation: nk-num-flash 1.2s var(--nk-ease); }
+@keyframes nk-num-flash { 0%, 35% { color: var(--nk-accent); } }
+.nk-slide-title { font-size: clamp(28px, 3.2vw, 48px); }
+
+@media (max-width: 760px) {
+  .nk-pin-ghost, .nk-pin-wipe { display: none; }
+  .nk-slide.is-active .nk-card-visual, .nk-slide.is-active .nk-slide-text > * { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nk-pin-ghost, .nk-pin-wipe { display: none; }
+}

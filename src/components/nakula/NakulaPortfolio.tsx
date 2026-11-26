@@ -63,7 +63,7 @@ function useReveal(root: React.RefObject<HTMLElement | null>) {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
           const el = e.target as HTMLElement;
-          el.classList.add("is-in");
+          el.setAttribute("data-in", "");
           io.unobserve(el);
         });
       },
@@ -209,7 +209,10 @@ export function NakulaPortfolio() {
     setMenuOpen(false);
     const target = document.getElementById(id);
     if (!target) return;
-    if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: 0, duration: 1.4, force: true });
+    if (lenisRef.current) {
+      lenisRef.current.start();
+      lenisRef.current.scrollTo(target, { offset: 0, duration: 1.4, force: true });
+    }
     else target.scrollIntoView({ behavior: "smooth" });
   }, []);
 
@@ -356,7 +359,7 @@ export function NakulaPortfolio() {
         </div>
       </header>
 
-      <nav id="nk-menu" className={`nk-menu${menuOpen ? " is-open" : ""}`} aria-label="Sections" aria-hidden={!menuOpen}>
+      <nav id="nk-menu" data-lenis-prevent className={`nk-menu${menuOpen ? " is-open" : ""}`} aria-label="Sections" aria-hidden={!menuOpen}>
         <ol>
           {NAV.map((n, i) => (
             <li key={n.id}>

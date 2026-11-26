@@ -120,13 +120,14 @@ html, body { overflow-x: clip; background: var(--nk-bg); }
 .nk-menu {
   position: fixed; inset: 0; z-index: 55; background: var(--nk-bg);
   display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 100px var(--nk-pad) var(--nk-pad);
+  padding: 88px var(--nk-pad) var(--nk-pad);
+  overflow-y: auto;
   clip-path: inset(0 0 100% 0); visibility: hidden;
   transition: clip-path .7s var(--nk-ease), visibility 0s .7s;
 }
 .nk-menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .7s var(--nk-ease); }
 .nk-menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.nk-menu a { display: flex; align-items: baseline; gap: 16px; font-family: var(--nk-display); text-transform: uppercase; font-size: clamp(40px, 6.4vw, 88px); line-height: 1.02; color: var(--nk-dim); transition: color .3s var(--nk-ease); }
+.nk-menu a { display: flex; align-items: baseline; gap: 16px; font-family: var(--nk-display); text-transform: uppercase; font-size: clamp(30px, min(6.4vw, 7.2svh), 88px); line-height: 1.02; color: var(--nk-dim); transition: color .3s var(--nk-ease); }
 .nk-menu a small { font-family: var(--nk-text); font-size: 14px; color: var(--nk-muted); }
 .nk-menu a:hover { color: var(--nk-white); }
 
@@ -352,13 +353,13 @@ html, body { overflow-x: clip; background: var(--nk-bg); }
 
 /* ---------- Apparitions au défilement (actives seulement avec JS) ---------- */
 .nk-js .nk-reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--nk-ease), transform 1s var(--nk-ease); }
-.nk-js .nk-reveal.is-in { opacity: 1; transform: none; }
+.nk-js .nk-reveal[data-in] { opacity: 1; transform: none; }
 .nk-lines > span { display: block; }
 .nk-js .nk-lines { overflow: hidden; padding-bottom: .04em; }
 .nk-js .nk-lines > span { transform: translateY(105%); transition: transform 1.1s var(--nk-ease); }
-.nk-js .nk-lines.is-in > span { transform: none; }
-.nk-js .nk-lines.is-in > span:nth-child(2) { transition-delay: .08s; }
-.nk-js .nk-lines.is-in > span:nth-child(3) { transition-delay: .16s; }
+.nk-js .nk-lines[data-in] > span { transform: none; }
+.nk-js .nk-lines[data-in] > span:nth-child(2) { transition-delay: .08s; }
+.nk-js .nk-lines[data-in] > span:nth-child(3) { transition-delay: .16s; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {

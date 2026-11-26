@@ -375,7 +375,7 @@ export function NakulaPortfolio() {
         {/* ---------- Héros ---------- */}
         <section id="accueil" className="nk-hero">
           <h1 ref={heroNameRef} className="nk-hero-name" aria-label={PORTFOLIO_OWNER.fullName}>
-            {ownerLast}<sup>SIO</sup>
+            {ownerLast}
           </h1>
           <div className="nk-hero-mid">
             <div ref={slabRef} className="nk-slab" aria-hidden><pre>{heroCode}</pre></div>

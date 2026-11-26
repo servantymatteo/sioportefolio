@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Matteo Servanty | Portfolio BTS SIO SISR — Infrastructures & Cybersécurité",
+  title: "Matteo Servanty · Portfolio BTS SIO SISR",
   description:
-    "Portfolio IT BTS SIO Option SISR (Solutions d'Infrastructure, Systèmes et Réseaux) : Accueil, BTS SIO, À Propos, Entreprise, Certifications, TCS (E4), Projets d'Infrastructures & Procédures, et Veilles technologiques.",
+    "Portfolio de Matteo Servanty, technicien systèmes et réseaux en alternance (BTS SIO option SISR) : parcours, alternance, projets, tableau de synthèse E4 et veille technologique.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
-      </body>
+    <html lang="fr" className={`${plexSans.variable} ${plexMono.variable}`}>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

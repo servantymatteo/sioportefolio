@@ -44,4 +44,10 @@ if (fs.existsSync(path.join(nextAppDir, "_not-found.html"))) {
 // 3. Copy _next/static assets
 copyRecursive(nextStaticDir, path.join(outDir, "_next/static"));
 
+// 4. Favicon (src/app/favicon.ico n'est pas dans public/, la page le demande à la racine)
+const faviconSrc = path.resolve(rootDir, "src/app/favicon.ico");
+if (fs.existsSync(faviconSrc)) {
+  fs.copyFileSync(faviconSrc, path.join(outDir, "favicon.ico"));
+}
+
 console.log(`Static export ready for OVH in: ${outDir}`);

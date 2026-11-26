@@ -17,7 +17,7 @@ import {
   type DriveProcedureFile,
 } from "@/app/api/drive-procedures/route";
 
-const STATIC_FALLBACK_DRIVE_FILES: DriveProcedureFile[] = [
+export const STATIC_FALLBACK_DRIVE_FILES: DriveProcedureFile[] = [
   {
     id: "1lFz6f3LA9eaGTA_ZJFS9C2HyhLij8udp",
     name: "Procédure d'Isolation Multi-Promo Proxmox VE.pdf",

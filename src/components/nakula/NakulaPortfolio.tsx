@@ -655,10 +655,18 @@ export function NakulaPortfolio() {
         <section id="procedures" className="nk-section nk-wrap" style={{ paddingTop: 0 }}>
           <div className="nk-work-head">
             <h2 className="nk-mega nk-lines"><span>Procédures</span></h2>
-            <a className="nk-pill" href={`https://drive.google.com/drive/folders/${DEFAULT_DRIVE_FOLDER_ID}`} target="_blank" rel="noopener">
-              Dossier Drive <span className="nk-arrow">↗</span>
-            </a>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
+              <a className="nk-pill nk-pill--accent" href="/frizzcorp/">
+                Tous les guides FrizzCorp <span className="nk-arrow">↗</span>
+              </a>
+              <a className="nk-pill" href={`https://drive.google.com/drive/folders/${DEFAULT_DRIVE_FOLDER_ID}`} target="_blank" rel="noopener">
+                Dossier Drive <span className="nk-arrow">↗</span>
+              </a>
+            </div>
           </div>
+          <p className="nk-mid nk-mute nk-reveal" style={{ maxWidth: "40em", marginBottom: 32 }}>
+            La bibliothèque du lab FrizzCorp : GPO (catalogue complet des paramètres), pfSense, switch Planet, Zabbix, Active Directory, Exchange, Proxmox, GLPI, FOG, Artica, XiVO, UniFi et Zevenet.
+          </p>
           <div className="nk-rows" style={{ marginTop: 0 }}>
             {STATIC_FALLBACK_DRIVE_FILES.map((f, i) => (
               <Row key={f.id} idx={i + 1} title={f.cleanTitle} code={f.category}>

@@ -1,0 +1,24 @@
+/* Pages Atelier E6 et Installation : même habillage que le portfolio (écran seulement). */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/anton-latin.woff2') format('woff2')}
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/geist-latin.woff2') format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/geist-mono-latin.woff2') format('woff2')}
+@media screen{
+:root{color-scheme:dark}
+body{background:#0a0a0a;color:#cacaca;font-family:'Geist',system-ui,sans-serif;letter-spacing:-.02em}
+::selection{background:#ff4925;color:#0a0a0a}
+a{color:#ff4925}
+nav{border-bottom-color:#262626}
+nav a{color:#cacaca}
+nav a:hover{color:#fff}
+h1{font:400 clamp(44px,8vw,96px)/.95 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:0;color:#fff}
+h2,summary,.doc strong{color:#fff}
+pre,code{font-family:'Geist Mono',ui-monospace,monospace}
+pre{background:#121212;border:1px solid #262626;color:#fff}
+input,select,button{background:#121212;color:#fff;border-color:#333}
+details,.doc{background:#121212;border-color:#262626}
+details[open] summary{background:#1f0f0b}
+summary small{color:#ff4925}
+.result{background:#121212;border-left-color:#ff4925}
+.doc:hover,.doc:focus-visible{outline-color:#ff4925}
+a:focus-visible,summary:focus-visible{outline:2px solid #ff4925}
+}

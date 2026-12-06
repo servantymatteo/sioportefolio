@@ -1,0 +1,58 @@
+/* Habillage aux couleurs du portfolio (direction « Nakula ») :
+   noir profond, Anton en capitales pour les grands titres, Geist, accent orange.
+   Écran seulement : l'impression garde la mise en page claire d'origine. */
+@media screen{
+:root{
+  --bg:#0a0a0a;--surface:#121212;--ink:#cacaca;--muted:#8f8f8f;--line:#262626;
+  --accent:#ff4925;--accent-strong:#ff6a4d;--accent-soft:#1f0f0b;--teal:#ff4925;--mint:#1f0f0b;--blue:#ff4925;--nav:#0a0a0a;
+  --mono:'Geist Mono',ui-monospace,monospace;
+  color-scheme:dark;font-family:'Geist',system-ui,sans-serif;
+}
+body{background:var(--bg);color:var(--ink);letter-spacing:-.02em;font-weight:500}
+::selection{background:var(--accent);color:#0a0a0a}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Titres : Anton en capitales, comme les grands titres du portfolio */
+h1,.library-hero h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;color:#fff}
+#main h1,#main h1 *,.library-hero h2{letter-spacing:0}
+h1{font-size:clamp(2.4rem,4.6vw,3.6rem)}
+.library-hero h2{font-size:clamp(2.6rem,5.4vw,4.4rem)}
+.editorial-hero h1 em{font-weight:400;line-height:.95}
+h2,h3,b,strong{color:#fff}
+
+/* Marque et navigation */
+.brand{color:#fff}
+.brand-icon{background:var(--accent);color:#0a0a0a}
+#sidebar{background:var(--bg);border-right-color:var(--line)}
+#topbar{background:#0a0a0ae6;border-bottom-color:var(--line)}
+.nav-link{color:var(--muted)}
+.nav-link:hover{background:#181818;color:#fff}
+.nav-link.active{background:var(--accent-soft);color:var(--accent)}
+.nav-counter{background:#181818;color:var(--muted)}
+.portfolio-link{color:var(--accent)}
+
+/* Boutons en pilule */
+.btn{border-radius:999px;border-color:#333;background:transparent;color:#fff}
+.btn:hover{background:#fff;color:#0a0a0a;border-color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
+.btn.primary:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+.btn.light{background:transparent;color:var(--accent);border-color:var(--accent)}
+.chip{border-radius:999px}
+
+/* Carte « Atelier E6 » de l'accueil */
+.architecture-card{background:#121212;border-color:var(--line);box-shadow:none}
+.architecture-caption h2{color:#fff}
+.architecture-caption p{color:var(--muted)}
+.architecture-caption .e6-go{background:var(--accent);color:#0a0a0a;border-radius:999px;padding:10px 20px}
+.architecture-caption .e6-go:hover{background:#fff}
+
+/* L'orange reste un accent : textes courants en gris ou en blanc */
+.reference-callout p,.reference-banner p{color:var(--muted)}
+article.tutorial-card .tutorial-meta span{color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;font-family:var(--mono)}
+.menu-path{background:#121212}
+.menu-path p{color:#fff}
+
+/* Champs */
+input,textarea,select{background:#121212;color:#fff;border-color:var(--line)}
+input::placeholder,textarea::placeholder{color:#6f6f6f}
+}

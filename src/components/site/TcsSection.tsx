@@ -14,11 +14,11 @@ export function TcsSection() {
   return (
     <Section
       id="tcs"
-      title="Tableau de synthèse (épreuve E4)"
+      title="Tableau de synthèse (épreuve E5)"
       intro={
         <p>
           Le tableau officiel liste mes réalisations et les compétences du bloc 1 (B1.1 à B1.6)
-          que chacune mobilise. Le PDF est la version remise pour l&apos;épreuve.
+          que chacune mobilise. Le PDF est téléchargeable ci-dessous.
         </p>
       }
     >

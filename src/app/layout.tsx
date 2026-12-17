@@ -19,7 +19,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Matteo Servanty · Portfolio BTS SIO SISR",
   description:
-    "Portfolio de Matteo Servanty, technicien systèmes et réseaux en alternance (BTS SIO option SISR) : parcours, alternance, projets, tableau de synthèse E4 et veille technologique.",
+    "Portfolio de Matteo Servanty, technicien systèmes et réseaux en alternance (BTS SIO option SISR) : parcours, alternance, projets, tableau de synthèse E5 et veille technologique.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

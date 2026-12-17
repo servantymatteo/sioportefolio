@@ -1,4 +1,5 @@
 import { ArrowRight, FileText } from "lucide-react";
+import { BTS_SESSION } from "@/data/portfolio";
 
 const TCS_PDF = "/tcs-matteo-servanty.pdf";
 
@@ -18,7 +19,7 @@ export function Hero() {
     <section id="accueil" aria-labelledby="accueil-titre">
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <p className="text-sm text-muted">Portfolio · BTS SIO option SISR · session 2026</p>
+          <p className="text-sm text-muted">Portfolio · BTS SIO option SISR · session {BTS_SESSION}</p>
 
           <h1
             id="accueil-titre"

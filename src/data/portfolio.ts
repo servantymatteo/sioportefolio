@@ -61,11 +61,13 @@ export interface VeilleArticle {
   url: string;
 }
 
+export const BTS_SESSION = 2027;
+
 export const PORTFOLIO_OWNER = {
   fullName: "Matteo Servanty",
   role: "Technicien Systèmes, Réseaux & Support en Alternance",
   diploma: "BTS SIO — Option SISR (Solutions d'Infrastructure, Systèmes et Réseaux)",
-  session: "M2S Formation Vitrolles • Promotion 2024 - 2026",
+  session: `M2S Formation Vitrolles • Session ${BTS_SESSION}`,
   location: "13700 Marignane • Permis B",
   phone: "07 57 87 80 37",
   email: "Servantymatteo@gmail.com",
@@ -361,7 +363,7 @@ export const TCS_REALISATIONS: TCSRealisation[] = [
     category: "school",
     period: "M2S Formation Vitrolles",
     title: "Conception de ce Portfolio BTS SIO SISR (Next.js, Lenis, Sync Google Drive) & Veille Souveraineté Linux / AD",
-    context: "Projet Personnel & Épreuve E4",
+    context: "Projet personnel présenté pour l’épreuve E5",
     competencies: ["B1.3", "B1.6"],
     deliverable: "Site Web en production (OVH / GitHub) & Dossier de Veille",
   },
@@ -595,7 +597,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     results: [
       "100% du parc informatique inventorié automatiquement sans intervention manuelle.",
       "Temps moyen de détection d'incident (MTTD) réduit à moins de 2 minutes grâce aux alertes Zabbix.",
-      "Traçabilité complète des tickets d'incidents pour l'épreuve E4.",
+      "Traçabilité complète des tickets d'incidents pour l'épreuve E5.",
     ],
     competencies: ["B1.1", "B1.2", "B1.5"],
   },
@@ -804,7 +806,7 @@ export const VEILLES_DATA = {
         "FreeIPA combine LDAP (389 Directory Server), Kerberos, DNS, une autorité de certification (Dogtag) et des approbations avec Active Directory. La version 4.13.4 corrige deux CVE : un bind LDAP anonyme pouvait obtenir des identifiants administrateur (CVE-2026-76578), et un principal authentifié pouvait déclencher un eval() avant le contrôle d'autorisation (CVE-2026-79678).",
       takeawaySISR:
         "Un annuaire Linux doit être mis à jour rapidement, et limiter les binds anonymes fait partie du durcissement de base à appliquer en SISR.",
-      url: "https://www.freeipa.org/_sources/release-notes/4-13-4.rst",
+      url: "https://www.freeipa.org/release-notes/4-13-4.html",
     },
     {
       id: "veille-4",
@@ -817,7 +819,7 @@ export const VEILLES_DATA = {
         "Proxmox VE 9.2 ajoute un Dynamic Load Balancer qui tient compte de la charge réelle des nœuds et peut migrer les VM et conteneurs HA, avec une base Debian 13.5, noyau 7.0 et QEMU 11.0. La version étend aussi le SDN (WireGuard, BGP).",
       takeawaySISR:
         "Proxmox VE reste le socle de virtualisation utilisé en SISR : suivre ses versions permet de planifier les mises à jour d'un cluster.",
-      url: "https://www.proxmox.com/en/about/press-releases/proxmox-virtual-environment-9-2",
+      url: "https://www.proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-9-2",
     },
   ] as VeilleArticle[],
 };

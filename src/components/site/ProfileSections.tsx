@@ -12,14 +12,19 @@ const SLAM = BTS_SIO_DATA.options.find((o) => o.code === "SLAM")!;
 
 const EPREUVES = [
   {
-    code: "E4",
+    code: "E5",
     name: "Support et mise à disposition de services informatiques",
     what: "Tableau de synthèse et réalisations professionnelles",
   },
   {
-    code: "E5",
+    code: "E6",
     name: "Administration des systèmes et des réseaux (option SISR)",
     what: "Lab réseau, Proxmox, pfSense",
+  },
+  {
+    code: "E7",
+    name: "Cybersécurité des services informatiques",
+    what: "Épreuve écrite pour l’option SISR",
   },
 ];
 

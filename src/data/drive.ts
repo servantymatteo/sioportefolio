@@ -44,12 +44,6 @@ export const DRIVE_DOCS: DriveDoc[] = [
     ...file("1sw1mQVKdhvqWMPkp2ru_uKbvDwaUnUrF"),
   },
   {
-    title: "Procédure AD1EX (captures)",
-    category: "Systèmes et AD",
-    kind: "dossier",
-    ...folder("1IjkXc9x9YiPA4jLw_w9lYsnSMuA-v6_b"),
-  },
-  {
     title: "Vidéos tutos",
     category: "Vidéos",
     kind: "dossier",
